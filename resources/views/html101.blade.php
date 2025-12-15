@@ -1,188 +1,228 @@
-<!DOCTYPE html>
-<html lang="th">
-<head>
-    <title>Workshop HTML Form</title>
+@extends('template.default')
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=K2D:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800&family=Niramit:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300;1,400;1,500;1,600;1,700&family=Trirong:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+@section('content')
 
-    <style>
-        body{
-            font-family: "K2D", sans-serif;  
-        }
+<div class="container mt-4">
+    <h1>Wrokshop #HTML - FORM</h1>
 
-        </style>
-    </head>
-    <body>
-        <div class = "container mt-4">
-            <h1>Wrokshop #HTML - FROM</h1>
+    <form id="myForm" novalidate>
 
-            <form>
-                <div class="row mt-3">
-                    <div class="col-sm-12 col-md-4">
-                        <label for="fname">
-                            ชื่อ
-                        </label>
-                    </div>
-                    <div class="col">
-                        <input id="fname"class="form-control">
-                    </div>
-                </div>
-
-                <div class="row mt-3">
-                    <div class="col-sm-12 col-md-4">
-                        <label for="lname">
-                            สกุล
-                        </label>
-                    </div>
-                    <div class="col">
-                        <input id="lname"class="form-control">
-                    </div>
-                </div>
-
-                <div class="row mt-3">
-                    <div class="col-sm-12 col-md-4">
-                        <label for="dname">
-                            วัน/เดือน/ปีเกิด
-                        </label>
-                    </div>
-                    
-                    <div class="col">
-                       <input type="date">
-                    </div>
-
-                    <div class="row mt-3">
-                    <div class="col-sm-12 col-md-4">
-                        <label for="aname">
-                            อายุ
-                        </label>
-                    </div>
-                    <div class="col">
-                        <input id="aname"class="form-control">
-                    </div>
-
-                    <div class="row mt-3">
-                    <div class="col-sm-12 col-md-4">
-                        <label for="radioDefault">
-                            เพศ
-                        </label>
-                    </div>
-
-                    <div class="col-sm-12 col-md-1">
-                        <div class="form-check ">
-                            <input class="form-check-input" type="radio" name="sex" id="sex1">
-                            <label class="form-check-label" for="sex1">
-                                ชาย
-                            </label>
-                        </div>
-                        
-                    </div> 
-                       
-                        <div class="col">   
-                        <div class="form-check">
-                        <input class="form-check-input" type="radio" name="sex" id="sex2">
-                        <label class="form-check-label" for="sex2">
-                            หญิง
-                        </label>
-                        </div>
-                     </div>  
-                     </div> 
-
-                    <div class="row mt-3">
-                    <div class="col-sm-12 col-md-4">
-                        <label for="aname">
-                            รูป
-                        </label>
-                    </div>
-                    <div class="col">
-                        <input type="file">
-                    </div>
-
-                    <div class="row mt-3">
-                    <div class="col-sm-12 col-md-4">
-                        <label for="aname">
-                            ที่อยู่
-                        </label>
-                    </div>
-                            <div class="col-8">
-                        <textarea class="form-control">
-                        </textarea>
-                    </div>
-
-                    <div class="row mt-3">
-                    <div class="col-sm-12 col-md-4">
-                        <label for="aname">
-                            สีที่ชอบ
-                        </label>
-                    </div>
-                        <div class="col-3">
-                        <select class="form-select">
-                            <option>สีแดง</option>
-                            <option>สีเหลือง</option>
-                            <option>สีน้ำเงิน</option>
-                        </select>
-                        </div>
-                        
-                    <div class="row mt-3">
-                    <div class="col-sm-12 col-md-4">
-                            แนวเพลงที่ชอบ
-                        </label>
-                    </div>
-
-                    <div class="col-sm-12 col-md-3">
-                        <div class="form-check from-check-inline">
-                            <input class="form-check-input" type="radio" name="music" id="music1" value="เพื่อชีวิต"> 
-                            <label class="form-check-label" for="music1">
-                                เพื่อชีวิต
-                            </label>
-                        </div>
-                    </div>    
-                        <div class="col">   
-                        <div class="form-check from-check-inline">
-                        <input class="form-check-input" type="radio" name="music" id="music2" value="ลูกทุ่ง">
-                        <label class="form-check-label" for="music2">
-                            ลูกทุ่ง
-                        </label>
-                        </div>
-                        </div>
-
-                        <div class="col">   
-                        <div class="form-check from-check-inline">
-                        <input class="form-check-input" type="radio" name="music" id="music3" value="อื่น ๆ">
-                        <label class="form-check-label" for="music3">
-                            อื่น ๆ
-                        </label>
-                        </div>
-                        </div>
-
-                        <div class="row mt-5">
-                        <div class="col-sm-12 col-md-4 mb-3">
-                        <div class="form-check">
-                        <input class="form-check-input" type="checkbox" value="" id="checkDefault">
-                        <label class="form-check-label" for="checkDefault">
-                            ยินยอมให้เก็บข้อมูล
-                        </label>
-                        </div>
-                        </div>
-                    </div>
-                    <div class="row mt-5">
-                        <div class="col-sm-12 col-md-10">
-                            
-                            <button type="reset" class="btn btn-light">
-                                Reset
-                            </button>
-                        </div>
-
-                        <div class="col">
-                                <button type="submit" class="btn btn-success">
-                                    Submit
-                                </button>
-                        </div>
-                    </div>
-                </div>
-            </form>
+        <div class="row mt-3">
+            <div class="col-md-4">
+                <label for="fname">
+                    ชื่อ
+                </label>
+            </div>
+            <div class="col-md-8">
+                <input id="fname" class="form-control">
+                <small id="fname-error" class="text-danger d-none">
+                    กรุณากรอกชื่อ
+                </small>
+            </div>
         </div>
-    </body>
-</html>
+
+
+        <div class="row mt-3">
+            <div class="col-md-4">
+                <label for="lname">
+                    สกุล
+                </label>
+            </div>
+            <div class="col-md-8">
+                <input id="lname" class="form-control">
+                <small id="lname-error" class="text-danger d-none">
+                    กรุณากรอกสกุล
+                </small>
+            </div>
+        </div>
+
+        <div class="row mt-3">
+            <div class="col-md-4">
+                <label>
+                    วัน/เดือน/ปีเกิด
+                </label>
+            </div>
+            <div class="col-md-8">
+                <input type="date" id="birth" class="form-control">
+                <small id="birth-error" class="text-danger d-none">
+                    กรุณาเลือกวันเกิด
+                </small>
+            </div>
+        </div>
+
+        <div class="row mt-3">
+            <div class="col-md-4">
+                <label for="age">
+                    อายุ
+                </label>
+            </div>
+            <div class="col-md-8">
+                <input id="age" class="form-control">
+                <small id="age-error" class="text-danger d-none">
+                    กรุณากรอกอายุ
+                </small>
+            </div>
+        </div>
+
+        <div class="row mt-3">
+            <div class="col-md-4">
+                <label>
+                    เพศ
+                </label>
+            </div>
+            <div class="col-md-8">
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="sex">
+                    <label class="form-check-label">
+                        ชาย
+                    </label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="sex">
+                    <label class="form-check-label">
+                        หญิง
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-3">
+            <div class="col-md-4">
+                <label>
+                    รูป
+                </label>
+            </div>
+            <div class="col-md-8">
+                <input type="file" class="form-control">
+            </div>
+        </div>
+
+        <div class="row mt-3">
+            <div class="col-md-4">
+                <label for="address">
+                    ที่อยู่
+                </label>
+            </div>
+            <div class="col-md-8">
+                <textarea id="address" class="form-control" rows="3">
+
+                </textarea>
+                <small id="address-error" class="text-danger d-none">
+                    กรุณากรอกที่อยู่
+                </small>
+            </div>
+        </div>
+
+        <div class="row mt-3">
+            <div class="col-md-4">
+                <label>
+                    สีที่ชอบ
+                </label>
+            </div>
+            <div class="col-md-8">
+                <select class="form-select">
+                    <option>สีแดง</option>
+                    <option>สีเหลือง</option>
+                    <option>สีน้ำเงิน</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="row mt-3">
+            <div class="col-md-4">
+                <label>
+                    แนวเพลงที่ชอบ
+                </label>
+            </div>
+            <div class="col-md-8">
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="music">
+                    <label class="form-check-label">
+                        เพื่อชีวิต
+                    </label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="music">
+                    <label class="form-check-label">
+                        ลูกทุ่ง
+                    </label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="music">
+                    <label class="form-check-label">
+                        อื่น ๆ
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-md-8 offset-md-4">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="checkDefault">
+                    <label class="form-check-label">
+                        ยินยอมให้เก็บข้อมูล
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-5 align-items-center">
+            <div class="col-md-3">
+                <button type="reset" class="btn btn-light w-100">
+                    Reset
+                </button>
+            </div>
+
+            <div class="col-md-3 ms-auto">
+                <button type="submit" class="btn btn-success w-100">
+                    Submit
+                </button>
+            </div>
+        </div>
+
+
+    </form>
+</div>
+
+@endsection
+
+@push('styles')
+<style>
+    .is-invalid { border: 2px solid #dc3545 !important; }
+    .is-valid { border: 2px solid #198754 !important; }
+</style>
+@endpush
+
+@push('scripts')
+<script>
+document.getElementById('myForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    let valid = true;
+
+    function checkInput(id, errorId) {
+        const input = document.getElementById(id);
+        const error = document.getElementById(errorId);
+
+        if (!input.value.trim()) {
+            input.classList.add('is-invalid');
+            input.classList.remove('is-valid');
+            error.classList.remove('d-none');
+            valid = false;
+        } else {
+            input.classList.add('is-valid');
+            input.classList.remove('is-invalid');
+            error.classList.add('d-none');
+        }
+    }
+
+    checkInput('fname', 'fname-error');
+    checkInput('lname', 'lname-error');
+    checkInput('birth', 'birth-error');
+    checkInput('age', 'age-error');
+    checkInput('address', 'address-error');
+
+});
+</script>
+@endpush
