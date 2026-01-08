@@ -5,8 +5,8 @@
 <div class="container mt-4">
     <h1>Wrokshop #HTML - FORM</h1>
 
-    <form id="myForm" novalidate>
-
+    <form id="workshopForm" action="{{ route('workshop.store') }}" method="POST">
+        @csrf
         <div class="row mt-3">
             <div class="col-md-4">
                 <label for="fname">
@@ -14,7 +14,7 @@
                 </label>
             </div>
             <div class="col-md-8">
-                <input id="fname" class="form-control">
+                <input id="fname" name="fname" class="form-control">
                 <small id="fname-error" class="text-danger d-none">
                     กรุณากรอกชื่อ
                 </small>
@@ -29,7 +29,7 @@
                 </label>
             </div>
             <div class="col-md-8">
-                <input id="lname" class="form-control">
+                <input id="lname" name="lname" class="form-control">
                 <small id="lname-error" class="text-danger d-none">
                     กรุณากรอกสกุล
                 </small>
@@ -43,7 +43,7 @@
                 </label>
             </div>
             <div class="col-md-8">
-                <input type="date" id="birth" class="form-control">
+                <input type="date" id="birth" name="bdate" class="form-control">
                 <small id="birth-error" class="text-danger d-none">
                     กรุณาเลือกวันเกิด
                 </small>
@@ -57,7 +57,7 @@
                 </label>
             </div>
             <div class="col-md-8">
-                <input id="age" class="form-control">
+                <input id="age" name="age" class="form-control">
                 <small id="age-error" class="text-danger d-none">
                     กรุณากรอกอายุ
                 </small>
@@ -72,13 +72,13 @@
             </div>
             <div class="col-md-8">
                 <div class="form-check form-check-inline">
-                    <input class="form-check-input" type="radio" name="sex">
+                    <input class="form-check-input" type="radio" name="sex" value="ชาย">
                     <label class="form-check-label">
                         ชาย
                     </label>
                 </div>
                 <div class="form-check form-check-inline">
-                    <input class="form-check-input" type="radio" name="sex">
+                    <input class="form-check-input" type="radio" name="sex" value="หญิง">
                     <label class="form-check-label">
                         หญิง
                     </label>
@@ -93,7 +93,7 @@
                 </label>
             </div>
             <div class="col-md-8">
-                <input type="file" class="form-control">
+                <input type="file" name="photo" class="form-control">
             </div>
         </div>
 
@@ -104,8 +104,7 @@
                 </label>
             </div>
             <div class="col-md-8">
-                <textarea id="address" class="form-control" rows="3">
-
+                <textarea id="address" name="address" class="form-control">
                 </textarea>
                 <small id="address-error" class="text-danger d-none">
                     กรุณากรอกที่อยู่
@@ -120,11 +119,11 @@
                 </label>
             </div>
             <div class="col-md-8">
-                <select class="form-select">
-                    <option>สีแดง</option>
-                    <option>สีเหลือง</option>
-                    <option>สีน้ำเงิน</option>
-                </select>
+                <select name="color" class="form-select">
+                <option value="แดง">สีแดง</option>
+                <option value="เหลือง">สีเหลือง</option>
+                <option value="น้ำเงิน">สีน้ำเงิน</option>
+            </select>
             </div>
         </div>
 
@@ -136,19 +135,19 @@
             </div>
             <div class="col-md-8">
                 <div class="form-check form-check-inline">
-                    <input class="form-check-input" type="radio" name="music">
+                    <input type="radio" name="music" value="เพื่อชีวิต">
                     <label class="form-check-label">
                         เพื่อชีวิต
                     </label>
                 </div>
                 <div class="form-check form-check-inline">
-                    <input class="form-check-input" type="radio" name="music">
+                    <input type="radio" name="music" value="ลูกทุ่ง">
                     <label class="form-check-label">
                         ลูกทุ่ง
                     </label>
                 </div>
                 <div class="form-check form-check-inline">
-                    <input class="form-check-input" type="radio" name="music">
+                    <input type="radio" name="music" value="อื่น ๆ">
                     <label class="form-check-label">
                         อื่น ๆ
                     </label>
@@ -159,7 +158,7 @@
         <div class="row mt-4">
             <div class="col-md-8 offset-md-4">
                 <div class="form-check">
-                    <input class="form-check-input" type="checkbox" id="checkDefault">
+                    <input type="checkbox" name="agree" value="1">
                     <label class="form-check-label">
                         ยินยอมให้เก็บข้อมูล
                     </label>
